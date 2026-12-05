@@ -1,0 +1,24 @@
+name: Wake Singularity SMP
+
+on:
+  repository_dispatch:
+    types: [wake-server]
+  workflow_dispatch:
+
+jobs:
+  wake:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Wait 5 seconds and wake server
+        run: |
+          sleep 5
+          python wake.py
+          
